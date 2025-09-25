@@ -5,7 +5,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Autodeclaração Étnico‑Racial — DUO</title>
-<meta name="description" content="Autodeclaração étnico‑racial com assinatura por touch e PDF elegante." />
+<meta name="description" content="Autodeclaração étnico‑racial com assinatura por touch e PDF elegante (com termo legal completo)." />
 <style>
 :root{
   --bg:#0b1220; --panel:#0f172a; --muted:#94a3b8; --fg:#e5e7eb; --line:#1c2536;
@@ -40,9 +40,9 @@ input.upper{text-transform:uppercase}
 .sig-baseline{position:absolute;left:12px;right:12px;bottom:18px;height:1px;background:#cbd5e1}
 canvas#signaturePad{width:100%;height:120px;background:#ffffff;border-radius:8px;border:1px solid #334155;touch-action:none}
 
-/* ====== PREVIEW A4 — layout elegante, mais compacto ====== */
+/* ====== PREVIEW A4 — layout elegante, compacto ====== */
 .sheet{
-  background:#fff;color:#111;width:690px;max-width:100%; /* levemente menor para garantir 1 página */
+  background:#fff;color:#111;width:690px;max-width:100%;
   border:1px solid #e5e7eb;border-radius:10px;
   padding:16mm 14mm;box-shadow:0 8px 40px rgba(0,0,0,.18);
   -webkit-font-smoothing:antialiased;letter-spacing:.06px;word-spacing:.03em
@@ -58,16 +58,18 @@ canvas#signaturePad{width:100%;height:120px;background:#ffffff;border-radius:8px
 .kv{display:grid;grid-template-columns:160px 1fr;gap:8px 0;font-size:13px}
 .kv .k{color:#4b5563}
 .kv .v strong{font-weight:700}
-/* raça/etnia tabela compacta */
+/* raça/etnia */
 .race{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px}
 .race td{padding:8px 10px;border:1px solid #e5e7eb;background:#fff}
 .race tr td:first-child{border-radius:8px 0 0 8px}
 .race tr td:last-child{border-radius:0 8px 8px 0}
 .race .lab{width:28%;font-weight:600;color:#374151}
 .race .box{width:10%;text-align:center;font-size:16px;line-height:1}
+/* bloco legal */
+.legal{font-size:11px;color:#374151;line-height:1.45}
+.legal p{margin:6px 0}
 /* assinatura */
 .sheet .sign{margin-top:10px}
-.sheet .sign .label{margin-bottom:4px}
 .sheet .sign-img{width:100%;max-height:95px;border:1px solid #e5e7eb;border-radius:6px;object-fit:contain}
 .badge{font-size:12px;color:#94a3b8}
 .mono{font-family:ui-monospace,Consolas,monospace}
@@ -80,7 +82,7 @@ canvas#signaturePad{width:100%;height:120px;background:#ffffff;border-radius:8px
       <h1>Autodeclaração Étnico‑Racial</h1>
       <div class="small">Garanhuns/PE e data de hoje (America/Fortaleza). Escolha a unidade, assine e gere o PDF.</div>
     </div>
-    <div class="badge">v1.2.1</div>
+    <div class="badge">v1.2.2</div>
   </header>
 
   <div class="grid">
@@ -190,6 +192,14 @@ canvas#signaturePad{width:100%;height:120px;background:#ffffff;border-radius:8px
               <div class="k">Empresa</div><div class="v"><strong id="pv_empresa"></strong></div>
               <div class="k">CNPJ</div><div class="v mono" id="pv_cnpj"></div>
             </div>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="head">Base legal e declaração</div>
+          <div class="body legal">
+            <p>Esta autodeclaração atende a exigência do art. 39, § 8º, da Lei nº 12.288/2010, alterado pela Lei nº 14.553/2023 e da Portaria MTE nº 3.784/2023, que obriga a prestação da informação nas inclusões, alterações ou retificações cadastrais dos trabalhadores ocorridas a partir de 1º de janeiro de 2024, respeitando o critério de autodeclaração do trabalhador, em conformidade com a classificação utilizada pelo Instituto Brasileiro de Geografia e Estatística (IBGE).</p>
+            <p>Por ser expressão da verdade, firmo e assino a presente para que a mesma produza seus efeitos legais e de direito.</p>
           </div>
         </div>
 
@@ -336,7 +346,6 @@ async function generatePDF(){
   const maxW = pageWidth - margin*2;
   const maxH = pageHeight - margin*2;
 
-  // Escala automática para NUNCA ultrapassar a altura da página
   const imgW = maxW;
   const imgH = (canvasImg.height * imgW) / canvasImg.width;
   let w = imgW, h = imgH;
@@ -344,9 +353,8 @@ async function generatePDF(){
     h = maxH;
     w = (canvasImg.width * h) / canvasImg.height;
   }
-
   const x = (pageWidth - w)/2;
-  const y = (pageHeight - h)/2; // centraliza suavemente
+  const y = (pageHeight - h)/2;
 
   pdf.addImage(imgData, 'PNG', x, y, w, h, undefined, 'FAST');
   const filename = `Autodeclaracao_EtnicoRacial_${$('#doc_id').textContent}.pdf`;
